@@ -1,0 +1,314 @@
+-- 1️⃣ KHAI BÁO KEY & LINK GET KEY
+local key = "IOSVIETKEYVIP" -- Key bạn đặt
+local keyLink = "https://www.tiktok.com/@b.yt03" -- Link khi ấn "Get Key"
+
+-- 2️⃣ GIAO DIỆN NHẬP KEY
+local CoreGui = game:GetService("CoreGui")
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextBox = Instance.new("TextBox")
+local CheckButton = Instance.new("TextButton")
+local GetKeyButton = Instance.new("TextButton")
+local UICorner = Instance.new("UICorner")
+
+ScreenGui.Name = "KeySystem"
+ScreenGui.Parent = CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Frame.Size = UDim2.new(0, 300, 0, 160)
+Frame.Position = UDim2.new(0.5, -150, 0.5, -80)
+UICorner.Parent = Frame
+
+-- 🔴 Nút thoát (dấu X)
+local CloseButton = Instance.new("TextButton")
+CloseButton.Parent = Frame
+CloseButton.Text = "X"
+CloseButton.Size = UDim2.new(0, 25, 0, 25)
+CloseButton.Position = UDim2.new(1, -30, 0, 5) -- góc phải trên khung
+CloseButton.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+CloseButton.TextColor3 = Color3.fromRGB(255,255,255)
+CloseButton.Font = Enum.Font.SourceSansBold
+CloseButton.TextSize = 18
+
+local closeCorner = Instance.new("UICorner", CloseButton)
+closeCorner.CornerRadius = UDim.new(0, 5)
+
+CloseButton.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy() -- ấn X sẽ tắt giao diện
+end)
+TextBox.Parent = Frame
+TextBox.PlaceholderText = "Nhập key tại đây 🍎"
+TextBox.Text = ""
+TextBox.Size = UDim2.new(0.9, 0, 0, 35)
+TextBox.Position = UDim2.new(0.05, 0, 0.25, 0)
+TextBox.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+UICorner:Clone().Parent = TextBox
+
+CheckButton.Parent = Frame
+CheckButton.Text = "Kiểm tra key ✅"
+CheckButton.Size = UDim2.new(0.4, 0, 0, 30)
+CheckButton.Position = UDim2.new(0.05, 0, 0.65, 0)
+CheckButton.BackgroundColor3 = Color3.fromRGB(80, 170, 80)
+UICorner:Clone().Parent = CheckButton
+
+GetKeyButton.Parent = Frame
+GetKeyButton.Text = "Lấy key 🔑"
+GetKeyButton.Size = UDim2.new(0.4, 0, 0, 30)
+GetKeyButton.Position = UDim2.new(0.55, 0, 0.65, 0)
+GetKeyButton.BackgroundColor3 = Color3.fromRGB(100, 100, 255)
+UICorner:Clone().Parent = GetKeyButton
+
+GetKeyButton.MouseButton1Click:Connect(function()
+	setclipboard(keyLink)
+	game.StarterGui:SetCore("SendNotification", {
+		Title = "Đã copy link 🔗";
+		Text = "Dán lên trình duyệt để lấy key nhé!";
+		Duration = 4;
+	})
+end)
+
+local keyOk = false
+CheckButton.MouseButton1Click:Connect(function()
+	if TextBox.Text == key then
+		keyOk = true
+		ScreenGui:Destroy()
+		game.StarterGui:SetCore("SendNotification", {
+			Title = "Thành công 🎉";
+			Text = "Key đúng! Script sẽ khởi chạy.";
+			Duration = 3;
+		})
+	else
+		game.StarterGui:SetCore("SendNotification", {
+			Title = "Sai key ❌";
+			Text = "Hãy ấn nút 'Lấy key' để lấy key mới.";
+			Duration = 3;
+		})
+	end
+end)
+
+-- 3️⃣ CHỜ NHẬP KEY ĐÚNG MỚI CHẠY SCRIPT CHÍNH
+repeat task.wait() until keyOk == true
+
+-- 👉 DÁN CODE CHÍNH CỦA BẠN NGAY DƯỚI DÒNG NÀY 👇
+------------------------------------------------------
+-- ↓ TOÀN BỘ CODE CỦA BẠN (bắt đầu từ dòng: local ScreenGui = Instance.new("ScreenGui"))--================= MINH THU IOS VIET FULL =================
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local Camera = workspace.CurrentCamera
+local LP = Players.LocalPlayer
+
+--================= CONFIG =================
+_G.Config = {
+    Aimbot = false,
+    AimKill = false,
+    Hitbox = false,
+
+    ESPBox = false,
+    ESPLine = false,
+    ESPHP = false,
+
+    Speed = false,
+    SpeedPower = 1.5,
+    NoClip = false,
+
+    AimRadius = 200,
+    Smooth = 0.12
+}
+
+--================= UI =================
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "MINH_THU_IOS_VIET"
+
+local Main = Instance.new("Frame", ScreenGui)
+Main.Size = UDim2.new(0,300,0,420)
+Main.Position = UDim2.new(0.5,-150,0.5,-210)
+Main.BackgroundColor3 = Color3.fromRGB(20,20,35)
+Main.Visible = false
+Instance.new("UICorner",Main)
+
+-- Drag menu
+local dragging, dragStart, startPos
+Main.InputBegan:Connect(function(i)
+    if i.UserInputType==Enum.UserInputType.MouseButton1 then
+        dragging=true
+        dragStart=i.Position
+        startPos=Main.Position
+    end
+end)
+Main.InputChanged:Connect(function(i)
+    if dragging and i.UserInputType==Enum.UserInputType.MouseMovement then
+        local d=i.Position-dragStart
+        Main.Position=UDim2.new(startPos.X.Scale,startPos.X.Offset+d.X,startPos.Y.Scale,startPos.Y.Offset+d.Y)
+    end
+end)
+UserInputService.InputEnded:Connect(function() dragging=false end)
+
+local Title = Instance.new("TextLabel", Main)
+Title.Size = UDim2.new(1,0,0,40)
+Title.Text = "MINH THU IOS VIET"
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 18
+Title.TextColor3 = Color3.new(1,1,1)
+Title.BackgroundTransparency = 1
+
+local UIList = Instance.new("UIListLayout", Main)
+UIList.Padding = UDim.new(0,8)
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function AddToggle(text, flag)
+    local b = Instance.new("TextButton", Main)
+    b.Size = UDim2.new(0.9,0,0,35)
+    b.Text = text
+    b.Font = Enum.Font.GothamBold
+    b.TextColor3 = Color3.new(1,1,1)
+    b.BackgroundColor3 = Color3.fromRGB(50,50,70)
+    Instance.new("UICorner",b)
+    b.MouseButton1Click:Connect(function()
+        _G.Config[flag] = not _G.Config[flag]
+        b.BackgroundColor3 = _G.Config[flag]
+            and Color3.fromRGB(0,170,255)
+            or Color3.fromRGB(50,50,70)
+    end)
+end
+
+AddToggle("AIMBOT","Aimbot")
+AddToggle("AIMKILL (AUTO)","AimKill")
+AddToggle("HITBOX","Hitbox")
+AddToggle("ESP BOX","ESPBox")
+AddToggle("ESP LINE","ESPLine")
+AddToggle("ESP HP","ESPHP")
+AddToggle("SPEED","Speed")
+AddToggle("NOCLIP","NoClip")
+
+--================= TOGGLE MENU BUTTON =================
+local ToggleBtn = Instance.new("TextButton", ScreenGui)
+ToggleBtn.Size = UDim2.new(0,55,0,55)
+ToggleBtn.Position = UDim2.new(0.05,0,0.25,0)
+ToggleBtn.Text = "MENU"
+ToggleBtn.Font = Enum.Font.GothamBlack
+ToggleBtn.TextSize = 14
+ToggleBtn.TextColor3 = Color3.new(1,1,1)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Instance.new("UICorner",ToggleBtn).CornerRadius = UDim.new(1,0)
+ToggleBtn.MouseButton1Click:Connect(function()
+    Main.Visible = not Main.Visible
+end)
+
+--================= FOV =================
+local FOV = Drawing.new("Circle")
+FOV.Filled=false
+FOV.Thickness=2
+FOV.NumSides=100
+FOV.Color=Color3.fromRGB(0,255,0)
+
+--================= ESP =================
+local function CreateESP(plr)
+    local box = Drawing.new("Square")
+    local line = Drawing.new("Line")
+    local hpbg = Drawing.new("Square")
+    local hp = Drawing.new("Square")
+
+    RunService.RenderStepped:Connect(function()
+        if plr~=LP and plr.Character
+        and plr.Character:FindFirstChild("HumanoidRootPart")
+        and plr.Character:FindFirstChild("Humanoid")
+        and plr.Character.Humanoid.Health>0 then
+
+            local pos,on=Camera:WorldToViewportPoint(plr.Character.HumanoidRootPart.Position)
+            if on then
+                local sy=2200/pos.Z
+                local sx=sy/1.5
+
+                box.Visible=_G.Config.ESPBox
+                box.Size=Vector2.new(sx,sy)
+                box.Position=Vector2.new(pos.X-sx/2,pos.Y-sy/2)
+                box.Color=Color3.fromRGB(0,255,120)
+
+                line.Visible=_G.Config.ESPLine
+                line.From=Vector2.new(Camera.ViewportSize.X/2,Camera.ViewportSize.Y)
+                line.To=Vector2.new(pos.X,pos.Y)
+                line.Color=Color3.new(1,1,1)
+
+                if _G.Config.ESPHP then
+                    local h=plr.Character.Humanoid.Health/plr.Character.Humanoid.MaxHealth
+                    hpbg.Visible=true
+                    hp.Visible=true
+                    hpbg.Size=Vector2.new(4,sy)
+                    hpbg.Position=Vector2.new(pos.X-sx/2-6,pos.Y-sy/2)
+                    hp.Size=Vector2.new(4,sy*h)
+                    hp.Position=Vector2.new(pos.X-sx/2-6,pos.Y-sy/2+(sy-sy*h))
+                    hp.Color=Color3.fromRGB(255,0,0):Lerp(Color3.fromRGB(0,255,0),h)
+                else
+                    hp.Visible=false hpbg.Visible=false
+                end
+            else
+                box.Visible=false line.Visible=false hp.Visible=false hpbg.Visible=false
+            end
+        else
+            box.Visible=false line.Visible=false hp.Visible=false hpbg.Visible=false
+        end
+    end)
+end
+
+for _,p in pairs(Players:GetPlayers()) do CreateESP(p) end
+Players.PlayerAdded:Connect(CreateESP)
+
+--================= AIMBOT + AIMKILL =================
+local currentTarget=nil
+local function GetTarget()
+    local center=Vector2.new(Camera.ViewportSize.X/2,Camera.ViewportSize.Y/2)
+    local best,dist=nil,_G.Config.AimRadius
+    for _,p in pairs(Players:GetPlayers()) do
+        if p~=LP and p.Character and p.Character:FindFirstChild("Head")
+        and p.Character:FindFirstChild("Humanoid")
+        and p.Character.Humanoid.Health>0 then
+            local pos,on=Camera:WorldToViewportPoint(p.Character.Head.Position)
+            if on then
+                local d=(Vector2.new(pos.X,pos.Y)-center).Magnitude
+                if d<dist then dist=d best=p.Character.Head end
+            end
+        end
+    end
+    return best
+end
+
+RunService.RenderStepped:Connect(function()
+    local center=Vector2.new(Camera.ViewportSize.X/2,Camera.ViewportSize.Y/2)
+    FOV.Position=center
+    FOV.Radius=_G.Config.AimRadius
+
+    if _G.Config.Aimbot or _G.Config.AimKill then
+        if not currentTarget or not currentTarget.Parent
+        or currentTarget.Parent.Humanoid.Health<=0 then
+            currentTarget=GetTarget()
+        end
+        if currentTarget then
+            Camera.CFrame=Camera.CFrame:Lerp(
+                CFrame.new(Camera.CFrame.Position,currentTarget.Position),
+                _G.Config.AimKill and 0.04 or _G.Config.Smooth
+            )
+        end
+    end
+
+    for _,p in pairs(Players:GetPlayers()) do
+        if p~=LP and p.Character and p.Character:FindFirstChild("Head") then
+            p.Character.Head.Size=_G.Config.Hitbox and Vector3.new(5,5,5) or Vector3.new(1.2,1.2,1.2)
+            p.Character.Head.CanCollide=false
+        end
+    end
+
+    if _G.Config.Speed and LP.Character and LP.Character:FindFirstChild("Humanoid") then
+        LP.Character:TranslateBy(LP.Character.Humanoid.MoveDirection*_G.Config.SpeedPower)
+    end
+
+    if _G.Config.NoClip and LP.Character then
+        for _,v in pairs(LP.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide=false end
+        end
+    end
+end)
